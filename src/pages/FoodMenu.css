@@ -1,0 +1,176 @@
+/* ===== จากไฟล์: โครงหน้าเมนูพื้นฐาน ===== */
+.menu-section {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  height: calc(100vh - 100px); /* เผื่อพื้นที่ให้ footer */
+  overflow-y: auto;
+}
+
+.menu-section h2 {
+  font-size: 24px;
+  text-align: center;
+  color: #111;
+  margin-bottom: 20px;
+}
+
+/* ===== จากคุณ (ยึดเป็นหลัก): layout การ์ดแบบ grid ===== */
+.menu-grid {
+  display: grid;
+  gap: 16px;
+  /* เสริมจากไฟล์: เผื่อระยะกับ footer/scroll */
+  padding-bottom: 16px;
+  margin-bottom: 100px;
+}
+
+/* ===== จากคุณ (ยึดเป็นหลัก): card พื้นฐาน ===== */
+.menu-card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ===== เสริมจากไฟล์: รองรับการ์ดที่มีรูปและรายละเอียด ===== */
+.menu-card img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  margin-right: 16px;
+  border-radius: 8px;
+  border: 2px solid black;
+}
+
+/* ไม่บังคับให้ .menu-card เป็น flex เพื่อไม่ชนกับ grid ของคุณ
+   แต่ให้รายละเอียดจัดแนวสวยขึ้นได้หากมี wrapper นี้ */
+.menu-card .menu-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* จากไฟล์: ตัวอักษรในการ์ด */
+.menu-card h3 {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(14px, 4vw, 18px);
+}
+
+.menu-card p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+/* จากไฟล์: ปุ่มใน card (ปุ่มสั่งซื้อ) */
+.menu-card button {
+  background-color: #ff5c5c;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  max-width: 100%;
+}
+.menu-card button:hover {
+  background-color: #ff3b3b;
+}
+
+/* ===== จากคุณ (ยึดเป็นหลัก): Popup base ===== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup-overlay--alert {
+  z-index: 1100;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease;
+}
+
+.popup-content--alert {
+  text-align: center;
+  width: 85%;
+  max-width: 360px;
+}
+
+/* ===== จากคุณ (ยึดเป็นหลัก): Typography ===== */
+.selected-price {
+  font-weight: 700;
+  font-size: 18px;
+  color: #444;
+}
+
+/* ===== จากคุณ (ยึดเป็นหลัก): Addon groups ===== */
+.addon-group {
+  margin-top: 12px;
+}
+.addon-group .required {
+  color: red;
+}
+.addon-group label {
+  display: block;
+  margin: 4px 0;
+}
+.addon-group textarea {
+  width: 100%;
+  resize: none;
+}
+
+/* ===== จากคุณ (ยึดเป็นหลัก): Buttons ใน popup ===== */
+.popup-buttons {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-confirm {
+  background: #b6ff5c;
+  color: #000;
+}
+.btn-cancel {
+  background: #ff7575;
+  color: #fff;
+}
+.btn-ok {
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== จากคุณ (ยึดเป็นหลัก): Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

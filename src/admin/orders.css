@@ -1,0 +1,294 @@
+.dashboard-container {
+  padding: 32px 48px;
+  background-color: #f7f8fa;
+  font-family: "Prompt", sans-serif;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* 🔹 ส่วนหัว */
+.dashboard-container h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.subtitle {
+  margin: 8px 0 28px;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+/* 🔹 การ์ดสรุป */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.card {
+  flex: 1 1 220px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin: 0;
+  font-weight: 500;
+  color: #4b5563;
+  font-size: 18px;
+}
+
+.card p {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* ✅ ปรับสีตัวเลขให้ตรงกับ status */
+.card:nth-child(1) p {
+  color: #f59e0b; /* รอทำ */
+}
+.card:nth-child(2) p {
+  color: #3b82f6; /* กำลังทำ */
+}
+.card:nth-child(3) p {
+  color: #22c55e; /* พร้อมเสิร์ฟ */
+}
+.card.total p {
+  color: #111827;
+}
+
+/* 🔹 คอลัมน์ 3 ช่อง */
+.order-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.order-column {
+  flex: 1;
+}
+
+.order-column h2 {
+  text-align: left;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 🔹 การ์ดออเดอร์ */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 🔹 การ์ดออเดอร์ */
+.order-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+/* ❌ ไม่ให้ขยับเมื่อ hover */
+.order-card:hover {
+  transform: none; /* ปิดการขยับ */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* เฉพาะเอฟเฟกต์เงาได้ตามเดิม */
+}
+
+
+/* 🔹 ส่วนหัวการ์ด */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: #222;
+}
+
+.order-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-header-right {
+  font-weight: bold; /* ✅ ให้ราคารวมเท่านั้นที่ตัวหนา */
+  font-size: 14px;
+  color: #111;
+}
+
+/* 🔹 สถานะ */
+.status {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.status.รอทำ {
+  background-color: #f59e0b;
+}
+
+.status.กำลังทำ {
+  background-color: #3b82f6;
+}
+
+.status.พร้อมเสิร์ฟ {
+  background-color: #22c55e;
+}
+
+/* 🔹 เวลา */
+.order-time {
+  color: #6b7280;
+  font-size: 12.5px;
+}
+
+/* 🔹 รายการอาหาร */
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 13px;
+  color: #333;
+}
+
+.order-item-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.order-item small {
+  display: block;
+  color: red;
+  margin-top: 2px;
+  font-size: 0.85em;
+}
+
+/* 🔹 ราคาต่อรายการปกติ */
+.price {
+  font-weight: normal;
+}
+
+/* 🔹 ปุ่ม */
+.black-btn {
+  align-self: flex-end;
+  margin-top: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #1f2937;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.black-btn:hover {
+  background: #111827;
+  transform: translateY(-2px);
+}
+
+/* 🔹 การ์ด active */
+.card.active {
+  border: 2px solid #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+  transform: translateY(-3px);
+}
+
+/* 🔹 เมื่อเลือกฟิลเตอร์ (filtered mode) */
+.dashboard-container.filtered .order-columns {
+  display: block;
+}
+
+.dashboard-container.filtered .order-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.dashboard-container.filtered .order-card {
+  font-size: 12.5px;
+  padding: 10px 12px;
+}
+
+/* 🔹 ปรับ layout ของ card ด้านบน */
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-left {
+  text-align: left;
+}
+
+.card-right {
+  font-size: 28px;
+  color: inherit;
+}
+
+/* 🔹 เพิ่มสีไอคอนตามสถานะ */
+.card:nth-child(1) .card-right {
+  color: #f59e0b;
+}
+.card:nth-child(2) .card-right {
+  color: #3b82f6;
+}
+.card:nth-child(3) .card-right {
+  color: #22c55e;
+}
+.card.total .card-right {
+  color: #111827;
+}
+
+/* 🔹 ไอคอนในสถานะของ order */
+.status-icon {
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.order-id {
+  color: #e53935; /* สีแดงสด */
+  font-weight: normal; /* เอาความหนาออก */
+  font-size: 1.2em; /* ขยายขนาดขึ้นเล็กน้อย */
+}
+
+.item-note {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.item-note strong {
+  color: #ff0000;
+  display: block;
+  margin-bottom: 2px;
+}
